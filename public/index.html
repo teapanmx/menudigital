@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#E5392B" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Los Hotchos" />
+    <meta
+      name="description"
+      content="Menú digital móvil de Los Hotchos del Rincón con sincronización Loyverse, cocina en tiempo real, impresión Bluetooth y confirmación por WhatsApp Business."
+    />
+    <title>Los Hotchos del Rincón — Menú &amp; Cocina</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Top Bar -->
+      <header class="topbar" id="topbar">
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <img src="./icons/icon.svg" alt="Los Hotchos" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Los Hotchos</span>
+            <span class="brand-sub" id="brandSub">del Rincón · Abierto</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button
+            class="icon-pill"
+            id="btnSyncBadge"
+            title="Estado de conexión y base de datos"
+            aria-label="Estado"
+          >
+            <span class="dot dot-ok" id="connDot"></span>
+            <span id="connLabel" class="hide-xs">Local</span>
+          </button>
+          <button
+            class="icon-pill install-pill hidden"
+            id="btnInstallPwa"
+            title="Instalar aplicación"
+          >
+            📲 <span>Instalar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main dynamic content -->
+      <main id="mainView" class="main-view" role="main">
+        <div class="boot-loader">
+          <img src="./icons/icon.svg" alt="" class="boot-logo" />
+          <p>Encendiendo la plancha…</p>
+        </div>
+      </main>
+
+      <!-- Floating cart button (only visible in menu view when cart has items) -->
+      <button id="floatingCartBtn" class="floating-cart hidden" aria-label="Ver carrito">
+        <span class="fc-badge" id="fcCount">0</span>
+        <span class="fc-label">Ver mi pedido</span>
+        <strong class="fc-total" id="fcTotal">$0</strong>
+      </button>
+
+      <!-- Bottom mobile navigation -->
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button class="nav-btn active" data-route="menu">
+          <span class="nav-ico">🌭</span>
+          <span class="nav-lbl">Menú</span>
+        </button>
+        <button class="nav-btn" data-route="cart">
+          <span class="nav-ico-wrap">
+            <span class="nav-ico">🛒</span>
+            <span class="nav-badge hidden" id="navCartBadge">0</span>
+          </span>
+          <span class="nav-lbl">Carrito</span>
+        </button>
+        <button class="nav-btn" data-route="cocina">
+          <span class="nav-ico-wrap">
+            <span class="nav-ico">🔥</span>
+            <span class="nav-badge badge-hot hidden" id="navKitchenBadge">0</span>
+          </span>
+          <span class="nav-lbl">Cocina</span>
+        </button>
+        <button class="nav-btn" data-route="pedidos">
+          <span class="nav-ico">🧾</span>
+          <span class="nav-lbl">Pedidos</span>
+        </button>
+        <button class="nav-btn" data-route="admin">
+          <span class="nav-ico">⚙️</span>
+          <span class="nav-lbl">Ajustes</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Reusable bottom sheet / modal container -->
+    <div id="modalRoot" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-sheet" id="modalSheet"></div>
+    </div>
+
+    <!-- Toast stack -->
+    <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+    <!-- Dedicated printable area for fallback window.print() -->
+    <div id="printArea" class="print-only"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

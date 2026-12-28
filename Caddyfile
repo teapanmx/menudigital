@@ -1,0 +1,42 @@
+# Caddyfile — HTTPS automático con Let's Encrypt para Los Hotchos del Rincón
+# - Si DOMAIN es un dominio real (ej. hotchos.tudominio.com) con registro A apuntando
+#   al servidor, Caddy emitirá y renovará certificados SSL/TLS automáticamente.
+# - Si DOMAIN es "localhost", Caddy usará su CA interna local.
+
+{
+	email {$ACME_EMAIL:admin@localhost}
+}
+
+{$DOMAIN:localhost} {
+	# Compresión rápida (excepto SSE)
+	encode zstd gzip
+
+	# Cabeceras de seguridad y permiso explícito de Web Bluetooth para impresoras térmicas
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "bluetooth=(self), geolocation=()"
+		-Server
+	}
+
+	# Service Worker: nunca cachear de forma agresiva en el proxy
+	@sw path /sw.js /manifest.webmanifest
+	header @sw Cache-Control "no-cache, no-store, must-revalidate"
+
+	# Stream en tiempo real de Cocina (SSE): sin buffering para alertas inmediatas
+	handle /api/events* {
+		reverse_proxy app:3000 {
+			flush_interval -1
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+
+	# Resto de la PWA y API REST
+	handle {
+		reverse_proxy app:3000 {
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+}

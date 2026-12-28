@@ -1,0 +1,17 @@
+# Secretos y configuración local
+.env
+.env.local
+.env.production
+
+# Certificados SSL/TLS privados (NUNCA subir a Git)
+certs/*
+!certs/.gitkeep
+
+# Base de datos local
+data/
+
+# Dependencias / temporales
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

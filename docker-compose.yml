@@ -1,0 +1,48 @@
+services:
+  app:
+    build: .
+    container_name: hotchos-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - TRUST_PROXY=true
+      - ENABLE_HTTPS=false
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "3000"
+    networks:
+      - hotchos-net
+
+  # Proxy inverso con HTTPS automático (Let's Encrypt / ZeroSSL) y renovación sin intervención
+  caddy:
+    image: caddy:2-alpine
+    container_name: hotchos-caddy
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - DOMAIN=${DOMAIN:-localhost}
+      - ACME_EMAIL=${ACME_EMAIL:-admin@localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - hotchos-net
+
+networks:
+  hotchos-net:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

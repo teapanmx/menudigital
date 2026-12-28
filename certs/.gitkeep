@@ -1,0 +1,2 @@
+# Coloca aquí tus certificados SSL/TLS locales (server.crt y server.key).
+# Los archivos de clave privada están ignorados por .gitignore.

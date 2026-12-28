@@ -1,0 +1,50 @@
+{
+  "name": "Los Hotchos del Rincón — Menú y Pedidos",
+  "short_name": "Los Hotchos",
+  "description": "Menú digital móvil de Los Hotchos del Rincón: hot dogs, hamburguesas, sincronización con Loyverse, cocina en tiempo real con impresión Bluetooth y confirmación por WhatsApp Business.",
+  "start_url": "./#menu",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#14110F",
+  "theme_color": "#E5392B",
+  "lang": "es-MX",
+  "categories": ["food", "shopping", "business"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver Menú",
+      "short_name": "Menú",
+      "description": "Explorar hot dogs y hamburguesas",
+      "url": "./#menu",
+      "icons": [{ "src": "./icons/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Vista de Cocina",
+      "short_name": "Cocina",
+      "description": "Tablero KDS e impresión Bluetooth",
+      "url": "./#cocina",
+      "icons": [{ "src": "./icons/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Pedidos",
+      "short_name": "Pedidos",
+      "description": "Gestionar pedidos y ventas Loyverse",
+      "url": "./#pedidos",
+      "icons": [{ "src": "./icons/icon.svg", "sizes": "any" }]
+    }
+  ]
+}

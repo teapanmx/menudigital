@@ -1,0 +1,27 @@
+# Blueprint para despliegue 1-clic con HTTPS automático en Render.com
+services:
+  - type: web
+    name: los-hotchos-del-rincon
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: TRUST_PROXY
+        value: true
+      - key: ENABLE_HTTPS
+        value: false
+      - key: LOYVERSE_ACCESS_TOKEN
+        sync: false
+      - key: LOYVERSE_STORE_ID
+        sync: false
+      - key: WHATSAPP_BUSINESS_PHONE
+        sync: false
+    disk:
+      name: hotchos-data
+      mountPath: /app/data
+      sizeGB: 1

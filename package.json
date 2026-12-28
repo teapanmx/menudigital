@@ -1,0 +1,22 @@
+{
+  "name": "los-hotchos-del-rincon-pwa",
+  "version": "1.0.0",
+  "description": "PWA móvil de menú digital, pedidos con BD, sincronización Loyverse API, cocina en tiempo real con impresión automática Bluetooth ESC/POS y confirmación por WhatsApp Business.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "start:https": "node -e \"process.env.ENABLE_HTTPS='true'; import('./server/server.js')\"",
+    "dev": "node --watch server/server.js",
+    "certs:win": "powershell -ExecutionPolicy Bypass -File scripts/generate-local-certs.ps1",
+    "certs:sh": "bash scripts/generate-local-certs.sh",
+    "docker:up": "docker compose up -d --build",
+    "docker:logs": "docker compose logs -f",
+    "docker:down": "docker compose down",
+    "check": "node --check server/server.js && node --check server/db-store.js && node --check server/loyverse-client.js"
+  },
+  "keywords": ["pwa", "https", "tls", "loyverse", "kds", "bluetooth", "escpos", "whatsapp", "restaurant"]
+}
