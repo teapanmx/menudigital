@@ -1,4 +1,4 @@
-import { ORDER_STATUS, ORDER_TYPES, elapsedMinutes, formatTime, escapeHtml } from '../config.js';
+import { ORDER_STATUS, ORDER_TYPES, elapsedMinutes, formatTime, escapeHtml, isOpenNow } from '../config.js';
 import { getPrinterStatus } from '../bluetooth-printer.js';
 import { buildKitchenStatusMessage, openWhatsApp } from '../whatsapp.js';
 
@@ -65,6 +65,7 @@ export function renderKitchenView(container, ctx) {
         <button class="btn ${settings.kitchenSoundEnabled ? 'btn-dark' : 'btn-ghost'} btn-sm" id="btnToggleSound" title="Alerta sonora">
           ${settings.kitchenSoundEnabled ? '🔔' : '🔕'}
         </button>
+        <button class="btn ${isOpenNow(settings) ? 'btn-primary' : 'btn-dark'} btn-sm" id="btnPlancha" title="Abrir o cerrar el menu (norte, lluvia, polvo)">${isOpenNow(settings) ? '🔥 Plancha encendida' : '⚫ Plancha apagada'}</button>
         <button class="btn btn-dark btn-sm" id="btnSimulateOrder" title="Crear pedido de prueba para probar sonido e impresión">
           🧪 Simular
         </button>
@@ -114,6 +115,7 @@ export function renderKitchenView(container, ctx) {
     actions.updateSettings({ kitchenSoundEnabled: !settings.kitchenSoundEnabled });
   });
 
+  container.querySelector('#btnPlancha')?.addEventListener('click', async () => { const abrir = !isOpenNow(settings); await actions.updateSettings({ isOpen: abrir }); actions.toast(abrir ? 'Plancha encendida: menu abierto' : 'Plancha apagada: menu cerrado', 'ok'); });
   container.querySelector('#btnSimulateOrder')?.addEventListener('click', () => {
     actions.simulateIncomingOrder();
   });

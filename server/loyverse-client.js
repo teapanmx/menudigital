@@ -26,6 +26,26 @@ function guessIcon(name = '') {
   return '🍽️';
 }
 
+
+const REAL_IMAGES = [
+  [/hotdog cl[aá]sico|jocho cl[aá]sico/i, './assets/reales/jocho-clasico.jpg'],
+  [/hotdog junior|jocho junior/i, './assets/reales/jocho-junior.jpg'],
+  [/pavo/i, './assets/reales/jocho-pavo.jpg'],
+  [/italiano|chistorro/i, './assets/reales/jocho-italiano.jpg'],
+  [/asar/i, './assets/reales/jocho-asar.jpg'],
+  [/jumbo/i, './assets/reales/jocho-jumbo.jpg'],
+  [/hamburguesa junior/i, './assets/reales/burger-junior.jpg'],
+  [/hamburguesa cl[aá]sica|combo cl[aá]sica/i, './assets/reales/burger-clasica.jpg'],
+  [/doble/i, './assets/reales/burger-doble.jpg'],
+  [/m[aá]xima/i, './assets/reales/burger-maxima.jpg'],
+  [/salchipapas/i, './assets/reales/salchipapas.jpg'],
+  [/papas preparadas/i, './assets/reales/papas-preparadas.jpg'],
+  [/combo|paquete/i, './assets/reales/burger-clasica.jpg'],
+  [/hotdog|jocho/i, './assets/reales/jocho-clasico.jpg'],
+  [/hamburguesa/i, './assets/reales/burger-clasica.jpg']
+];
+function realImageFor(name){ const hit = REAL_IMAGES.find(([re]) => re.test(name || '')); return hit ? hit[1] : ''; }
+
 function makeFallbackSvg(title, emoji, c1, c2) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/><circle cx="300" cy="270" r="160" fill="rgba(0,0,0,0.22)"/><text x="300" y="308" text-anchor="middle" font-size="146">${emoji}</text><text x="300" y="505" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="30" fill="#FFF3DF">${title.replace(/[<>&"]/g, '')}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -169,7 +189,7 @@ export async function syncCatalogFromLoyverse(token, preferredStoreId = null) {
         item_name: it.item_name,
         description: it.description || '',
         category_id: it.category_id || (categories[0]?.id ?? 'sin-categoria'),
-        image_url: it.image_url || fallback,
+        image_url: realImageFor(it.item_name) || it.image_url || fallback,
         fallback_image: fallback,
         badge: '',
         available,

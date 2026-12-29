@@ -67,7 +67,7 @@ export function renderMenuView(container, ctx) {
 
   container.innerHTML = `
     <section class="hero-card">
-      <img src="./assets/hero.jpg" alt="Los Jochos del Rincón" class="hero-img" />
+      <img src="./assets/reales/puesto-noche.jpg" alt="Los Jochos del Rincón" class="hero-img" />
       <div class="hero-overlay">
         <span class="hero-chip">${isOpenNow(settings) ? '🟢🔥 Plancha encendida' : '⚫ Plancha apagada · Cerrado por ahora'}</span>
         <h1 class="hero-title">${escapeHtml(settings.businessName)}</h1>
