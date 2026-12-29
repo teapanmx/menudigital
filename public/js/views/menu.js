@@ -1,4 +1,4 @@
-import { formatMoney, escapeHtml } from '../config.js';
+import { formatMoney, escapeHtml, isOpenNow } from '../config.js';
 
 let selectedCategory = 'all';
 let searchQuery = '';
@@ -69,7 +69,7 @@ export function renderMenuView(container, ctx) {
     <section class="hero-card">
       <img src="./assets/hero.jpg" alt="Los Jochos del Rincón" class="hero-img" />
       <div class="hero-overlay">
-        <span class="hero-chip">${settings.isOpen ? '🔥 Plancha encendida' : '⏸️ Cerrado por ahora'}</span>
+        <span class="hero-chip">${isOpenNow(settings) ? '🟢🔥 Plancha encendida' : '⚫ Plancha apagada · Cerrado por ahora'}</span>
         <h1 class="hero-title">${escapeHtml(settings.businessName)}</h1>
         <p class="hero-sub">${escapeHtml(settings.tagline)}</p>
         <div class="hero-meta-row">

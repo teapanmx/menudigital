@@ -1,4 +1,4 @@
-import { escapeHtml, formatDateTime } from '../config.js';
+import { escapeHtml, formatDateTime, isOpenNow } from '../config.js';
 import { getPrinterStatus, printTestTicket } from '../bluetooth-printer.js';
 import { isBackendAvailable, getSyncLogs, exportDatabaseJSON, importDatabaseJSON, resetDemoData } from '../db.js';
 
@@ -14,6 +14,18 @@ export async function renderAdminView(container, ctx) {
       <h2>⚙️ Configuración</h2>
       <small>${backendUp ? '🟢 Servidor + BD' : '🟡 Modo Local IndexedDB'}</small>
     </div>
+
+
+    <!-- PLANCHA -->
+    <section class="card">
+      <h3 class="card-title">${isOpenNow(settings) ? '🟢🔥 Plancha encendida' : '⚫ Plancha apagada'}</h3>
+      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--text-dim)">Normalmente se enciende sola de 7 a 11 pm todos los días. Si hay norte, lluvia o mucho polvo, apágala aquí y el menú avisa que está cerrado.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn btn-primary" data-plancha="abrir">🔥 Abrir ahora</button>
+        <button class="btn" data-plancha="cerrar">⚫ Cerrar (norte/lluvia)</button>
+      </div>
+      <button class="btn" data-plancha="auto" style="width:100%;margin-top:8px">🕒 Automático por horario</button>
+    </section>
 
     <!-- BUSINESS -->
     <section class="card">
@@ -52,7 +64,7 @@ export async function renderAdminView(container, ctx) {
           <small>Muestra el estado "Plancha encendida" en el menú</small>
         </div>
         <label class="switch">
-          <input type="checkbox" id="sOpen" ${settings.isOpen ? 'checked' : ''} />
+          <input type="checkbox" id="sOpen" ${isOpenNow(settings) ? 'checked' : ''} />
           <span class="slider"></span>
         </label>
       </div>
@@ -258,6 +270,14 @@ export async function renderAdminView(container, ctx) {
     </section>
   `;
 
+  container.querySelectorAll('[data-plancha]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const v = btn.dataset.plancha;
+      await actions.updateSettings({ isOpen: v === 'auto' ? 'auto' : v === 'abrir' });
+      actions.toast(v === 'cerrar' ? 'Plancha apagada: menú cerrado' : v === 'abrir' ? 'Plancha encendida: menú abierto' : 'Plancha en automático 7 a 11 pm', 'ok');
+    });
+  });
+
   // Save settings handler
   container.querySelector('#btnSaveSettings')?.addEventListener('click', async () => {
     const patch = {
@@ -267,7 +287,6 @@ export async function renderAdminView(container, ctx) {
       schedule: container.querySelector('#sSched').value.trim(),
       deliveryFee: Number(container.querySelector('#sFee').value || 0),
       freeDeliveryMin: Number(container.querySelector('#sFreeMin').value || 0),
-      isOpen: container.querySelector('#sOpen').checked,
       loyverseEnabled: container.querySelector('#sLvEnabled').checked,
       loyverseMode: container.querySelector('#sLvMode').value,
       loyverseAccessToken: container.querySelector('#sLvToken').value.trim(),

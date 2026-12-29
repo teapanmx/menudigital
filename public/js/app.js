@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, formatMoney, escapeHtml } from './config.js';
+import { DEFAULT_SETTINGS, formatMoney, escapeHtml, isOpenNow } from './config.js';
 import {
   initDatabase,
   saveSettings,
@@ -93,7 +93,7 @@ function updateChrome() {
   // Brand subtitle
   const sub = document.getElementById('brandSub');
   if (sub) {
-    sub.textContent = `${state.settings.isOpen ? 'del Rincón · Abierto' : 'del Rincón · Cerrado'}`;
+    sub.textContent = `${isOpenNow(state.settings) ? 'del Rincón · Abierto' : 'del Rincón · Cerrado'}`;
   }
 
   // Connection pill

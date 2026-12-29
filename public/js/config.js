@@ -6,13 +6,13 @@ export const DEFAULT_SETTINGS = {
   currency: 'MXN',
   currencySymbol: '$',
   address: 'Av. Palma de Senegal, Rincón de Palma Real, Veracruz, frente a Farmacia Guadalajara',
-  schedule: 'Mar–Dom · 19:00 a 23:00',
+  schedule: 'Todos los días · 19:00 a 23:00',
   whatsappPhone: '5212298886839',
   whatsappCountryCode: '52',
   deliveryFee: 25,
   freeDeliveryMin: 250,
   estimatedPrepMinutes: 15,
-  isOpen: true,
+  isOpen: 'auto', // 'auto' = por horario 19:00-23:00; true/false = manual (norte, lluvia, polvo)
   acceptDelivery: true,
   acceptPickup: true,
   acceptDineIn: true,
@@ -162,4 +162,13 @@ export function makeSvgDish(title, emoji, c1, c2) {
     <text x="300" y="505" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="30" fill="#FFF3DF" opacity="0.92">${title}</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+
+// ¿Está abierta la plancha? Manual manda; en automático, 19:00 a 23:00 hora de Veracruz.
+export function isOpenNow(settings = {}) {
+  if (settings.isOpen === true) return true;
+  if (settings.isOpen === false) return false;
+  const hour = Number(new Intl.DateTimeFormat('es-MX', { hour: 'numeric', hour12: false, timeZone: 'America/Mexico_City' }).format(new Date()));
+  return hour >= 19 && hour < 23;
 }
