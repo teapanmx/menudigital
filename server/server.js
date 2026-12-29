@@ -327,7 +327,7 @@ async function handleApi(req, res, url) {
         // Never leak server env token back to browser
         loyverseAccessToken: stored.loyverseAccessToken || '',
         loyverseStoreId: stored.loyverseStoreId || process.env.LOYVERSE_STORE_ID || '',
-        whatsappPhone: stored.whatsappPhone || process.env.WHATSAPP_BUSINESS_PHONE || ''
+        whatsappPhone: stored.whatsappPhone || process.env.WHATSAPP_BUSINESS_PHONE || '5212298886839'
       }
     });
   }

@@ -298,7 +298,7 @@ function openOrderConfirmationModal(order, settings, actions) {
   const sheet = actions.openModal(html);
 
   sheet.querySelector('#btnSendWaConfirm')?.addEventListener('click', async () => {
-    openWhatsApp(settings.whatsappPhone || order.customer_phone, waMsg, settings.whatsappCountryCode);
+    openWhatsApp(settings.whatsappPhone || '5212298886839', waMsg, settings.whatsappCountryCode);
     await actions.markOrderWhatsAppSent(order.id);
     actions.toast('WhatsApp Business abierto con tu resumen', 'ok');
   });
