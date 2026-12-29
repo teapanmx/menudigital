@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS = {
   loyverseStoreId: '',
   loyverseStoreName: 'Sucursal Principal (Demo)',
   loyversePosDeviceId: '',
-  loyverseAutoRegister: true,
+  loyverseAutoRegister: false, // el servidor registra el pedido en Loyverse solo
   loyversePaymentTypes: [
     { id: 'pay-cash-demo', name: 'Efectivo', type: 'CASH' },
     { id: 'pay-card-demo', name: 'Tarjeta', type: 'CARD' },

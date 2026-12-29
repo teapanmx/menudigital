@@ -130,7 +130,7 @@ export async function syncLoyverseCatalog(settings) {
   if (useProxy) {
     const res = await fetch('/api/loyverse/sync', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(sessionStorage.getItem('adminPin') ? { 'x-admin-pin': sessionStorage.getItem('adminPin') } : {}) },
       body: JSON.stringify({
         token: settings.loyverseAccessToken || undefined,
         storeId: settings.loyverseStoreId || undefined
@@ -273,7 +273,7 @@ export async function registerSaleInLoyverse(order, settings) {
   if (isBackendAvailable() && settings.loyverseMode !== 'direct') {
     const res = await fetch('/api/loyverse/receipts', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(sessionStorage.getItem('adminPin') ? { 'x-admin-pin': sessionStorage.getItem('adminPin') } : {}) },
       body: JSON.stringify({
         orderId: order.id,
         payload,
