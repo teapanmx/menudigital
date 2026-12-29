@@ -63,6 +63,40 @@ async function fetchPaginated(endpoint, token, listKey) {
   return results;
 }
 
+
+// --- Acomodo del menú para clientes (Los Jochos) ---
+const MENU_CATEGORIES = [
+  { id: 'cat-jochos', name: 'Jochos', color: 'RED', icon: '🌭' },
+  { id: 'cat-hamburguesas', name: 'Hamburguesas', color: 'ORANGE', icon: '🍔' },
+  { id: 'cat-combos', name: 'Combos', color: 'YELLOW', icon: '🔥' },
+  { id: 'cat-papas', name: 'Papas', color: 'YELLOW', icon: '🍟' },
+  { id: 'cat-bebidas', name: 'Bebidas', color: 'BLUE', icon: '🥤' },
+  { id: 'cat-antojos', name: 'Antojos', color: 'GREEN', icon: '🌮' }
+];
+const HIDDEN_ITEMS = new Set(['envio', 'encargo', '+ papas', 'quesadilla', 'horchata', 'paquete baby', 'pastor']);
+function normalizeName(name = '') {
+  return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+function menuCategoryFor(itemName = '') {
+  const n = normalizeName(itemName);
+  if (n.startsWith('hotdog') || n.startsWith('jocho')) return 'cat-jochos';
+  if (n.startsWith('hamburguesa')) return 'cat-hamburguesas';
+  if (n.startsWith('combo') || n.startsWith('paquete')) return 'cat-combos';
+  if (n.includes('salchipapas') || n.includes('papas preparadas')) return 'cat-papas';
+  if (n.includes('coca') || n.includes('refresco') || n.includes('horchata') || n.includes('agua')) return 'cat-bebidas';
+  return 'cat-antojos';
+}
+function arrangeForMenu(items) {
+  const visible = items
+    .filter((it) => !HIDDEN_ITEMS.has(normalizeName(it.item_name)))
+    .map((it) => ({ ...it, category_id: menuCategoryFor(it.item_name) }));
+  const used = new Set(visible.map((it) => it.category_id));
+  const categories = MENU_CATEGORIES
+    .filter((c) => used.has(c.id))
+    .map((c, idx) => ({ ...c, sort_order: idx + 1 }));
+  return { categories, items: visible };
+}
+
 export async function syncCatalogFromLoyverse(token, preferredStoreId = null) {
   if (!token) {
     throw new Error('Falta LOYVERSE_ACCESS_TOKEN. Configúralo en .env o en la pantalla de Ajustes.');
@@ -146,10 +180,11 @@ export async function syncCatalogFromLoyverse(token, preferredStoreId = null) {
       };
     });
 
+  const arranged = arrangeForMenu(items);
   return {
-    categories,
-    items,
-    modifiers,
+    categories: arranged.categories,
+    items: arranged.items,
+    modifiers: modifiers.filter((m) => !normalizeName(m.name).includes('pastor')),
     stores: stores.filter((s) => !s.deleted_at),
     payment_types: paymentTypes.filter((p) => !p.deleted_at)
   };

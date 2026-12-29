@@ -454,6 +454,20 @@ async function start() {
     console.log(`   Base datos: ${dbInfo.driver.toUpperCase()} (${dbInfo.file})`);
     console.log(`   Loyverse:   ${process.env.LOYVERSE_ACCESS_TOKEN ? 'Token configurado ✓' : 'Modo demo (configura LOYVERSE_ACCESS_TOKEN en .env)'}`);
     console.log('');
+    if (process.env.LOYVERSE_ACCESS_TOKEN) {
+      (async () => {
+        try {
+          console.log('   Loyverse:   Sincronizando catalogo al arrancar...');
+          const result = await syncCatalogFromLoyverse(process.env.LOYVERSE_ACCESS_TOKEN, process.env.LOYVERSE_STORE_ID || null);
+          saveCatalog({ categories: result.categories, items: result.items, modifiers: result.modifiers });
+          addSyncLog('loyverse_sync', 'ok', result.items.length + ' productos sincronizados al arrancar');
+          broadcast('catalog_updated', { count: result.items.length });
+          console.log('   Loyverse:   Catalogo actualizado (' + result.items.length + ' productos)');
+        } catch (err) {
+          console.log('   Loyverse:   No se pudo sincronizar al arrancar: ' + err.message);
+        }
+      })();
+    }
   });
 
   // Servidor opcional HTTP -> HTTPS redirect (ej. HTTP_REDIRECT_PORT=80)

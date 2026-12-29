@@ -2,12 +2,12 @@ export const APP_VERSION = '1.0.0';
 
 export const DEFAULT_SETTINGS = {
   businessName: 'Los Jochos del Rincón',
-  tagline: 'Hot dogs bravos y smash burgers al carbón',
+  tagline: 'El sabor que alegra tus noches',
   currency: 'MXN',
   currencySymbol: '$',
-  address: 'Av. del Rincón #214, Col. Centro',
+  address: 'Av. Palma de Senegal, Rincón de Palma Real, Veracruz, frente a Farmacia Guadalajara',
   schedule: 'Mar–Dom · 19:00 a 23:00',
-  whatsappPhone: '5215512345678',
+  whatsappPhone: '5212298886839',
   whatsappCountryCode: '52',
   deliveryFee: 25,
   freeDeliveryMin: 250,
