@@ -16,7 +16,7 @@ export function buildCustomerOrderMessage(order, settings) {
   const payInfo = PAYMENT_LABELS[order.payment_method] || PAYMENT_LABELS.cash;
 
   const lines = [
-    settings.whatsappTemplateHeader || '🌭🔥 *¡Nuevo pedido en Los Hotchos del Rincón!*',
+    settings.whatsappTemplateHeader || '🌭🔥 *¡Nuevo pedido en Los Jochos del Rincón!*',
     `📋 *Folio:* ${order.folio}`,
     `🕒 *Hora:* ${formatDateTime(order.created_at)}`,
     '',

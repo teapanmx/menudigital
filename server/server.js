@@ -184,7 +184,7 @@ async function handleApi(req, res, url) {
   if (pathname === '/api/health' && method === 'GET') {
     return sendJson(res, 200, {
       ok: true,
-      app: 'Los Hotchos del Rincón',
+      app: 'Los Jochos del Rincón',
       protocol: isSecureRequest(req) ? 'https' : 'http',
       database: getDriverInfo(),
       loyverseConfigured: Boolean(process.env.LOYVERSE_ACCESS_TOKEN),
@@ -444,7 +444,7 @@ async function start() {
     const baseUrl = PUBLIC_URL || `${scheme}://localhost:${PORT}`;
     const lanIps = getLanIPv4s();
     console.log('');
-    console.log('🌭🔥 Los Hotchos del Rincón — Servidor PWA activo');
+    console.log('🌭🔥 Los Jochos del Rincón — Servidor PWA activo');
     console.log(`   Protocolo:  ${scheme.toUpperCase()}${scheme === 'https' ? ' (TLSv1.2+ ✓ Web Bluetooth y PWA listos)' : ' (usa proxy HTTPS/Caddy o certificados locales para móvil)'}`);
     console.log(`   URL local:  ${baseUrl}`);
     if (lanIps.length) {

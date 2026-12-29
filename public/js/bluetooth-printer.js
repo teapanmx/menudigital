@@ -114,7 +114,7 @@ export function buildEscPosReceipt(order, settings, mode = 'kitchen') {
   pushRaw(0x1d, 0x21, 0x11); // double width+height
   pushLine(mode === 'kitchen' ? 'COCINA' : 'TICKET');
   pushRaw(0x1d, 0x21, 0x00); // normal size
-  pushLine(settings.printerHeader || settings.businessName || 'LOS HOTCHOS DEL RINCON');
+  pushLine(settings.printerHeader || settings.businessName || 'LOS JOCHOS DEL RINCON');
   pushRaw(0x1b, 0x45, 0x00); // bold off
   if (mode === 'customer' && settings.address) {
     for (const l of wrapLine(settings.address, width)) pushLine(l);
@@ -319,7 +319,7 @@ export async function printTestTicket(settings) {
     items: [
       {
         quantity: 1,
-        item_name: 'Hotcho Clasico',
+        item_name: 'Jocho Clasico',
         variant_name: 'Individual',
         modifiers: [{ name: 'Tocino extra', price: 18 }],
         line_total: 83,

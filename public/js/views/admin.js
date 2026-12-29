@@ -276,7 +276,7 @@ export async function renderAdminView(container, ctx) {
       loyverseAutoRegister: container.querySelector('#sLvAutoReg').checked,
       printerPaperWidth: Number(container.querySelector('#sPaperWidth').value),
       printerCopies: Math.max(1, Math.min(3, Number(container.querySelector('#sCopies').value || 1))),
-      printerHeader: container.querySelector('#sPrHeader').value.trim() || 'LOS HOTCHOS DEL RINCÓN',
+      printerHeader: container.querySelector('#sPrHeader').value.trim() || 'LOS JOCHOS DEL RINCÓN',
       printerFooter: container.querySelector('#sPrFooter').value,
       kitchenAutoPrint: container.querySelector('#sAutoPrint').checked,
       printerCutPaper: container.querySelector('#sCutPaper').checked,

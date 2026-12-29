@@ -234,7 +234,7 @@ export function buildLoyverseReceiptPayload(order, settings) {
   return {
     store_id: settings.loyverseStoreId || 'store-demo-rincon',
     pos_device_id: settings.loyversePosDeviceId || undefined,
-    source: 'Los Hotchos PWA',
+    source: 'Los Jochos PWA',
     receipt_date: order.created_at || new Date().toISOString(),
     line_items: lineItems,
     payments: [

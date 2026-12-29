@@ -1,7 +1,7 @@
 {
-  "name": "Los Hotchos del Rincón — Menú y Pedidos",
-  "short_name": "Los Hotchos",
-  "description": "Menú digital móvil de Los Hotchos del Rincón: hot dogs, hamburguesas, sincronización con Loyverse, cocina en tiempo real con impresión Bluetooth y confirmación por WhatsApp Business.",
+  "name": "Los Jochos del Rincón — Menú y Pedidos",
+  "short_name": "Los Jochos",
+  "description": "Menú digital móvil de Los Jochos del Rincón: hot dogs, hamburguesas, sincronización con Loyverse, cocina en tiempo real con impresión Bluetooth y confirmación por WhatsApp Business.",
   "start_url": "./#menu",
   "scope": "./",
   "display": "standalone",

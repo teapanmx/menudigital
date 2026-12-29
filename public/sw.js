@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hotchos-rincon-v1.0.0';
+const CACHE_NAME = 'jochos-rincon-v1.0.1';
 const APP_SHELL = [
   './',
   './index.html',

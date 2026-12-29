@@ -471,7 +471,7 @@ const actions = {
   async simulateIncomingOrder() {
     const sampleItem = state.items[0] || {
       id: 'item-hotcho-clasico',
-      item_name: 'Hotcho del Rincón Clásico',
+      item_name: 'Jocho del Rincón Clásico',
       variants: [{ variant_id: 'var-hc-ind', sku: 'HC-IND', name: 'Individual', price: 65 }]
     };
     const v = sampleItem.variants[0];

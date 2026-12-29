@@ -1,7 +1,7 @@
 import { makeSvgDish } from './config.js';
 
 export const SEED_CATEGORIES = [
-  { id: 'cat-hotchos', name: 'Hotchos', color: 'RED', sort_order: 1, icon: '🌭' },
+  { id: 'cat-hotchos', name: 'Jochos', color: 'RED', sort_order: 1, icon: '🌭' },
   { id: 'cat-burgers', name: 'Hamburguesas', color: 'ORANGE', sort_order: 2, icon: '🍔' },
   { id: 'cat-extras', name: 'Papas y Extras', color: 'YELLOW', sort_order: 3, icon: '🍟' },
   { id: 'cat-bebidas', name: 'Bebidas', color: 'BLUE', sort_order: 4, icon: '🥤' }
@@ -10,7 +10,7 @@ export const SEED_CATEGORIES = [
 export const SEED_MODIFIERS = [
   {
     id: 'mod-extras-hotcho',
-    name: 'Extras Hotcho',
+    name: 'Extras Jocho',
     modifier_options: [
       { id: 'opt-h-tocino', name: 'Tocino extra crujiente', price: 18 },
       { id: 'opt-h-queso', name: 'Queso cheddar fundido', price: 15 },
@@ -67,11 +67,11 @@ export const SEED_MODIFIERS = [
 export const SEED_ITEMS = [
   {
     id: 'item-hotcho-clasico',
-    item_name: 'Hotcho del Rincón Clásico',
+    item_name: 'Jocho del Rincón Clásico',
     description: 'Salchicha de res envuelta en tocino dorado, pan brioche suave, jitomate, cebolla asada, jalapeño y crema.',
     category_id: 'cat-hotchos',
     image_url: './assets/hotcho.jpg',
-    fallback_image: makeSvgDish('Hotcho Clásico', '🌭', '#8C1D13', '#2B1410'),
+    fallback_image: makeSvgDish('Jocho Clásico', '🌭', '#8C1D13', '#2B1410'),
     badge: 'Top ventas',
     available: true,
     modifier_ids: ['mod-extras-hotcho', 'mod-salsas', 'mod-sin'],
@@ -82,11 +82,11 @@ export const SEED_ITEMS = [
   },
   {
     id: 'item-hotcho-norteno',
-    item_name: 'Hotcho Norteño Quesoso',
+    item_name: 'Jocho Norteño Quesoso',
     description: 'Salchicha con tocino, lluvia de queso cheddar derretido, cebolla caramelizada, chorizo a la plancha y chipotle.',
     category_id: 'cat-hotchos',
     image_url: './assets/hotcho.jpg',
-    fallback_image: makeSvgDish('Hotcho Norteño', '🔥', '#B33F0F', '#23130E'),
+    fallback_image: makeSvgDish('Jocho Norteño', '🔥', '#B33F0F', '#23130E'),
     badge: 'Favorito',
     available: true,
     modifier_ids: ['mod-extras-hotcho', 'mod-salsas', 'mod-sin'],
@@ -97,11 +97,11 @@ export const SEED_ITEMS = [
   },
   {
     id: 'item-hotcho-hawaiano',
-    item_name: 'Hotcho Hawaiano al Grill',
+    item_name: 'Jocho Hawaiano al Grill',
     description: 'Envuelto en tocino con piña caramelizada al carbón, jamón a la plancha, queso Oaxaca y salsa BBQ dulce.',
     category_id: 'cat-hotchos',
-    image_url: makeSvgDish('Hotcho Hawaiano', '🍍', '#A65E14', '#26180F'),
-    fallback_image: makeSvgDish('Hotcho Hawaiano', '🍍', '#A65E14', '#26180F'),
+    image_url: makeSvgDish('Jocho Hawaiano', '🍍', '#A65E14', '#26180F'),
+    fallback_image: makeSvgDish('Jocho Hawaiano', '🍍', '#A65E14', '#26180F'),
     badge: '',
     available: true,
     modifier_ids: ['mod-extras-hotcho', 'mod-salsas', 'mod-sin'],
@@ -112,11 +112,11 @@ export const SEED_ITEMS = [
   },
   {
     id: 'item-hotcho-chili',
-    item_name: 'Chili Hotcho Explosivo',
+    item_name: 'Chili Jocho Explosivo',
     description: 'Bañado en chili con carne casero, queso líquido, jalapeños encurtidos y cebolla morada crujiente.',
     category_id: 'cat-hotchos',
-    image_url: makeSvgDish('Chili Hotcho', '🌶️', '#7F1212', '#1F0F0D'),
-    fallback_image: makeSvgDish('Chili Hotcho', '🌶️', '#7F1212', '#1F0F0D'),
+    image_url: makeSvgDish('Chili Jocho', '🌶️', '#7F1212', '#1F0F0D'),
+    fallback_image: makeSvgDish('Chili Jocho', '🌶️', '#7F1212', '#1F0F0D'),
     badge: 'Picoso',
     available: true,
     modifier_ids: ['mod-extras-hotcho', 'mod-salsas', 'mod-sin'],
@@ -252,7 +252,7 @@ export function createSampleOrders() {
         {
           item_id: 'item-hotcho-norteno',
           variant_id: 'var-hn-cmb',
-          item_name: 'Hotcho Norteño Quesoso',
+          item_name: 'Jocho Norteño Quesoso',
           variant_name: 'Combo + Papas y Refresco',
           sku: 'HN-CMB',
           quantity: 2,

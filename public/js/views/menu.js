@@ -67,7 +67,7 @@ export function renderMenuView(container, ctx) {
 
   container.innerHTML = `
     <section class="hero-card">
-      <img src="./assets/hero.jpg" alt="Los Hotchos del Rincón" class="hero-img" />
+      <img src="./assets/hero.jpg" alt="Los Jochos del Rincón" class="hero-img" />
       <div class="hero-overlay">
         <span class="hero-chip">${settings.isOpen ? '🔥 Plancha encendida' : '⏸️ Cerrado por ahora'}</span>
         <h1 class="hero-title">${escapeHtml(settings.businessName)}</h1>
@@ -87,7 +87,7 @@ export function renderMenuView(container, ctx) {
           type="search"
           id="menuSearch"
           class="search-input"
-          placeholder="Buscar hotcho, smash, papas..."
+          placeholder="Buscar jocho, smash, papas..."
           value="${escapeHtml(searchQuery)}"
         />
       </div>

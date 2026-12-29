@@ -21,7 +21,7 @@ export function renderCartView(container, ctx) {
       <div class="empty-state">
         <div class="empty-ico">🛒</div>
         <h3>Tu carrito está vacío</h3>
-        <p>Agrega unos hotchos o hamburguesas al carbón para armar tu pedido.</p>
+        <p>Agrega unos jochos o hamburguesas al carbón para armar tu pedido.</p>
         <button class="btn btn-primary" id="btnGoMenu" style="margin-top:14px">
           🌭 Explorar el menú
         </button>

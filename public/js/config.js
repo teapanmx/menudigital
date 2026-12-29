@@ -1,12 +1,12 @@
 export const APP_VERSION = '1.0.0';
 
 export const DEFAULT_SETTINGS = {
-  businessName: 'Los Hotchos del Rincón',
+  businessName: 'Los Jochos del Rincón',
   tagline: 'Hot dogs bravos y smash burgers al carbón',
   currency: 'MXN',
   currencySymbol: '$',
   address: 'Av. del Rincón #214, Col. Centro',
-  schedule: 'Mar–Dom · 18:00 a 00:30',
+  schedule: 'Mar–Dom · 19:00 a 23:00',
   whatsappPhone: '5215512345678',
   whatsappCountryCode: '52',
   deliveryFee: 25,
@@ -37,13 +37,13 @@ export const DEFAULT_SETTINGS = {
   kitchenSoundEnabled: true,
   printerPaperWidth: 58, // 58 | 80 mm
   printerCopies: 1,
-  printerHeader: 'LOS HOTCHOS DEL RINCÓN',
-  printerFooter: '¡Gracias por tu preferencia!\nSíguenos @loshotchosdelrincon',
+  printerHeader: 'LOS JOCHOS DEL RINCÓN',
+  printerFooter: '¡Gracias por tu preferencia!\nSíguenos @losjochosdelrincon',
   printerCutPaper: true,
   printerOpenDrawer: false,
 
   // WhatsApp Business
-  whatsappTemplateHeader: '🌭🔥 *¡Nuevo pedido en Los Hotchos del Rincón!*',
+  whatsappTemplateHeader: '🌭🔥 *¡Nuevo pedido en Los Jochos del Rincón!*',
   whatsappAutoPrompt: true,
   whatsappCloudEnabled: false
 };

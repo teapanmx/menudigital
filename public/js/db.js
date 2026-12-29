@@ -350,7 +350,7 @@ export async function exportDatabaseJSON() {
     idbGetAll('sync_logs')
   ]);
   return {
-    app: 'Los Hotchos del Rincón',
+    app: 'Los Jochos del Rincón',
     exported_at: new Date().toISOString(),
     categories,
     items,

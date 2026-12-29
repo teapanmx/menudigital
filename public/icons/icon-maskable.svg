@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Los Hotchos del Rincón">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Los Jochos del Rincón">
   <defs>
     <linearGradient id="mbg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#E5392B"/>
@@ -21,5 +21,5 @@
     <rect x="-152" y="-28" width="304" height="56" rx="28" fill="url(#msausage)"/>
     <path d="M-126 0c12-18 24 18 36 0s24 18 36 0 24 18 36 0 24 18 36 0 24 18 36 0 24 18 36 0 24 18 36 0" fill="none" stroke="#FFD447" stroke-width="11" stroke-linecap="round"/>
   </g>
-  <text x="256" y="388" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="900" font-size="38" letter-spacing="2" fill="#FFF6E5">HOTCHOS</text>
+  <text x="256" y="388" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="900" font-size="38" letter-spacing="2" fill="#FFF6E5">JOCHOS</text>
 </svg>
