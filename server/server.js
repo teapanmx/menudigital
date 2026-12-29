@@ -54,6 +54,81 @@ const TLS_CA_PATH = process.env.TLS_CA_PATH || '';
 const HTTP_REDIRECT_PORT = Number(process.env.HTTP_REDIRECT_PORT || 0);
 const TRUST_PROXY = String(process.env.TRUST_PROXY || 'true').toLowerCase() === 'true';
 const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/+$/, '');
+const ADMIN_PIN = process.env.ADMIN_PIN || '';
+function isAdmin(req) {
+  return Boolean(ADMIN_PIN) && req.headers['x-admin-pin'] === ADMIN_PIN;
+}
+function requireAdmin(req, res) {
+  if (isAdmin(req)) return true;
+  sendJson(res, 401, { error: 'PIN de administrador requerido' });
+  return false;
+}
+
+// Registra el pedido en Loyverse desde el servidor (el cliente no necesita permisos)
+async function registerOrderInLoyverse(order) {
+  const token = process.env.LOYVERSE_ACCESS_TOKEN;
+  if (!token) return;
+  try {
+    let settings = getSettings();
+    if (!settings.loyverseStoreId || !(settings.loyversePaymentTypes || []).length) {
+      const sync = await syncCatalogFromLoyverse(token, process.env.LOYVERSE_STORE_ID || null);
+      saveCatalog({ categories: sync.categories, items: sync.items, modifiers: sync.modifiers });
+      settings = saveSettings({
+        ...settings,
+        loyverseEnabled: true,
+        loyverseStoreId: (sync.stores[0] || {}).id || settings.loyverseStoreId || '',
+        loyverseStoreName: (sync.stores[0] || {}).name || settings.loyverseStoreName || '',
+        loyversePaymentTypes: sync.payment_types || []
+      });
+    }
+    const wanted = { cash: 'CASH', card: 'CARD', transfer: 'OTHER' }[order.payment_method] || 'CASH';
+    const pay = (settings.loyversePaymentTypes || []).find((p) => p.type === wanted)
+      || (settings.loyversePaymentTypes || [])[0];
+    if (!settings.loyverseStoreId || !pay) throw new Error('Falta sucursal o tipo de pago de Loyverse');
+    const payload = {
+      store_id: settings.loyverseStoreId,
+      source: 'Los Jochos PWA',
+      receipt_date: order.created_at || new Date().toISOString(),
+      line_items: (order.items || []).map((line) => {
+        const mods = (line.modifiers || []).filter((m) => m.modifier_option_id)
+          .map((m) => ({ modifier_option_id: m.modifier_option_id }));
+        const li = {
+          item_id: line.item_id,
+          variant_id: line.variant_id,
+          item_name: line.item_name,
+          variant_name: line.variant_name || undefined,
+          sku: line.sku || undefined,
+          quantity: Number(line.quantity),
+          price: Number(line.unit_price),
+          total_money: Number(line.line_total),
+          line_note: line.note || undefined
+        };
+        if (mods.length) li.line_modifiers = mods;
+        return li;
+      }),
+      payments: [{ payment_type_id: pay.id, name: pay.name, type: pay.type, money_amount: Number(order.total) }],
+      total_money: Number(order.total),
+      note: ['Folio: ' + order.folio, 'Cliente: ' + order.customer_name,
+        order.customer_phone ? 'Tel: ' + order.customer_phone : '',
+        'Tipo: ' + order.order_type,
+        order.address ? 'Dir: ' + order.address : '',
+        order.delivery_fee > 0 ? 'Envio: ' + String.fromCharCode(36) + order.delivery_fee : '',
+        order.notes ? 'Nota: ' + order.notes : ''].filter(Boolean).join(' | ').slice(0, 500)
+    };
+    const receipt = await createLoyverseReceipt(payload, token);
+    const updated = updateOrder(order.id, {
+      loyverse_status: 'synced',
+      loyverse_receipt_number: receipt.receipt_number || receipt.id || '',
+      loyverse_error: null
+    });
+    addSyncLog('loyverse_sale', 'ok', 'Recibo ' + (receipt.receipt_number || '') + ' registrado en Loyverse');
+    if (updated) broadcast('order_updated', { order: updated });
+  } catch (err) {
+    const updated = updateOrder(order.id, { loyverse_status: 'failed', loyverse_error: err.message });
+    addSyncLog('loyverse_sale', 'error', 'Error ' + order.folio + ': ' + err.message);
+    if (updated) broadcast('order_updated', { order: updated });
+  }
+}
 
 function isSecureRequest(req) {
   if (req.socket && req.socket.encrypted) return true;
@@ -224,7 +299,15 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, getCatalog());
   }
 
+  if (pathname === '/api/admin/login' && method === 'POST') {
+    const body = JSON.parse((await readBody(req)) || '{}');
+    if (!ADMIN_PIN) return sendJson(res, 503, { error: 'Falta configurar ADMIN_PIN en Render' });
+    if (String(body.pin || '') !== ADMIN_PIN) return sendJson(res, 401, { error: 'PIN incorrecto' });
+    return sendJson(res, 200, { ok: true });
+  }
+
   if (pathname === '/api/catalog' && method === 'PUT') {
+    if (!requireAdmin(req, res)) return;
     const body = JSON.parse((await readBody(req)) || '{}');
     saveCatalog({
       categories: body.categories || [],
@@ -250,6 +333,7 @@ async function handleApi(req, res, url) {
   }
 
   if (pathname === '/api/settings' && method === 'PUT') {
+    if (!requireAdmin(req, res)) return;
     const body = JSON.parse((await readBody(req)) || '{}');
     const saved = saveSettings(body);
     broadcast('settings_updated', { settings: saved });
@@ -257,18 +341,20 @@ async function handleApi(req, res, url) {
   }
 
   if (pathname === '/api/orders' && method === 'GET') {
-    return sendJson(res, 200, { orders: getOrders() });
+    return sendJson(res, 200, { orders: isAdmin(req) ? getOrders() : [] });
   }
 
   if (pathname === '/api/orders' && method === 'POST') {
     const body = JSON.parse((await readBody(req)) || '{}');
     const order = createOrder(body);
     broadcast('order_created', { order });
+    registerOrderInLoyverse(order);
     return sendJson(res, 201, { order });
   }
 
   const orderMatch = pathname.match(/^\/api\/orders\/([^/]+)$/);
   if (orderMatch && method === 'PATCH') {
+    if (!requireAdmin(req, res)) return;
     const orderId = decodeURIComponent(orderMatch[1]);
     const patch = JSON.parse((await readBody(req)) || '{}');
     const updated = updateOrder(orderId, patch);
@@ -279,6 +365,7 @@ async function handleApi(req, res, url) {
 
   // Loyverse Catalog Sync Proxy (GET items, categories, modifiers, stores, payment_types)
   if (pathname === '/api/loyverse/sync' && method === 'POST') {
+    if (!requireAdmin(req, res)) return;
     const body = JSON.parse((await readBody(req)) || '{}');
     const stored = getSettings();
     const token = body.token || stored.loyverseAccessToken || process.env.LOYVERSE_ACCESS_TOKEN;
@@ -297,6 +384,7 @@ async function handleApi(req, res, url) {
 
   // Loyverse Receipt Registration Proxy (POST /v1.0/receipts)
   if (pathname === '/api/loyverse/receipts' && method === 'POST') {
+    if (!requireAdmin(req, res)) return;
     const body = JSON.parse((await readBody(req)) || '{}');
     const stored = getSettings();
     const token = body.token || stored.loyverseAccessToken || process.env.LOYVERSE_ACCESS_TOKEN;
@@ -352,6 +440,7 @@ async function handleApi(req, res, url) {
 
   // WhatsApp Business Cloud API Sender (optional production integration)
   if (pathname === '/api/whatsapp/send' && method === 'POST') {
+    if (!requireAdmin(req, res)) return;
     const body = JSON.parse((await readBody(req)) || '{}');
     const waToken = process.env.WHATSAPP_CLOUD_TOKEN;
     const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
@@ -460,6 +549,7 @@ async function start() {
           console.log('   Loyverse:   Sincronizando catalogo al arrancar...');
           const result = await syncCatalogFromLoyverse(process.env.LOYVERSE_ACCESS_TOKEN, process.env.LOYVERSE_STORE_ID || null);
           saveCatalog({ categories: result.categories, items: result.items, modifiers: result.modifiers });
+          saveSettings({ ...getSettings(), loyverseEnabled: true, loyverseLastSync: new Date().toISOString(), loyverseStoreId: (result.stores[0] || {}).id || getSettings().loyverseStoreId || '', loyverseStoreName: (result.stores[0] || {}).name || '', loyversePaymentTypes: result.payment_types || [] });
           addSyncLog('loyverse_sync', 'ok', result.items.length + ' productos sincronizados al arrancar');
           broadcast('catalog_updated', { count: result.items.length });
           console.log('   Loyverse:   Catalogo actualizado (' + result.items.length + ' productos)');

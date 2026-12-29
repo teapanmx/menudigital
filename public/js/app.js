@@ -154,7 +154,41 @@ function renderCurrentRoute() {
   updateChrome();
 }
 
+function isAdminUnlocked() { return Boolean(sessionStorage.getItem('adminPin')); }
+function applyAdminNav() {
+  document.querySelectorAll('.admin-only').forEach((b) => b.classList.toggle('hidden', !isAdminUnlocked()));
+  const lock = document.getElementById('navLock');
+  if (lock) lock.querySelector('.nav-lbl').textContent = isAdminUnlocked() ? 'Salir' : 'Equipo';
+}
+async function toggleAdminLock() {
+  if (isAdminUnlocked()) {
+    sessionStorage.removeItem('adminPin');
+    applyAdminNav();
+    navigate('menu');
+    toast('Sesión de equipo cerrada', 'ok');
+    return;
+  }
+  const pin = prompt('PIN del equipo Los Jochos:');
+  if (!pin) return;
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin })
+    });
+    if (!res.ok) throw new Error('PIN incorrecto');
+    sessionStorage.setItem('adminPin', pin);
+    applyAdminNav();
+    await actions.reloadAll();
+    navigate('cocina');
+    toast('Bienvenido, equipo 🔥', 'ok');
+  } catch (err) {
+    toast(err.message, 'err');
+  }
+}
+
 function navigate(route) {
+  if (['cocina', 'pedidos', 'admin'].includes(route) && !isAdminUnlocked()) route = 'menu';
   const valid = ['menu', 'cart', 'cocina', 'pedidos', 'admin'];
   state.route = valid.includes(route) ? route : 'menu';
   if (location.hash.replace('#', '') !== state.route) {
@@ -556,6 +590,8 @@ async function bootstrap() {
     btn.addEventListener('click', () => navigate(btn.dataset.route));
   });
   document.getElementById('brandHome')?.addEventListener('click', () => navigate('menu'));
+  document.getElementById('navLock')?.addEventListener('click', toggleAdminLock);
+  applyAdminNav();
   document.getElementById('floatingCartBtn')?.addEventListener('click', () => navigate('cart'));
   document.getElementById('btnSyncBadge')?.addEventListener('click', () => navigate('admin'));
   document.getElementById('modalRoot')?.addEventListener('click', (e) => {

@@ -99,6 +99,7 @@ async function apiFetch(path, options = {}, timeoutMs = 4500) {
       ...options,
       headers: {
         'Content-Type': 'application/json',
+        ...(sessionStorage.getItem('adminPin') ? { 'x-admin-pin': sessionStorage.getItem('adminPin') } : {}),
         ...(options.headers || {})
       },
       signal: controller.signal

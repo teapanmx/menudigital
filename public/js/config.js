@@ -18,7 +18,7 @@ export const DEFAULT_SETTINGS = {
   acceptDineIn: true,
 
   // Loyverse API v1.0
-  loyverseEnabled: false,
+  loyverseEnabled: true,
   loyverseMode: 'proxy', // 'proxy' (recomendado via backend) | 'direct' (solo pruebas con CORS)
   loyverseAccessToken: '',
   loyverseStoreId: '',
