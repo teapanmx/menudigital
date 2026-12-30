@@ -115,13 +115,7 @@ img {
   min-width: 0;
 }
 
-.brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(229, 57, 43, 0.35);
-  flex-shrink: 0;
-}
+.brand-logo { width: auto; height: 44px; object-fit: contain; border-radius: 10px; flex-shrink: 0; }
 
 .brand-text {
   display: flex;
@@ -210,11 +204,7 @@ img {
   font-weight: 600;
 }
 
-.boot-logo {
-  width: 72px;
-  height: 72px;
-  animation: floatBob 1.6s ease-in-out infinite;
-}
+.boot-logo { width: 240px; max-width: 80vw; height: auto; animation: floatBob 1.6s ease-in-out infinite; }
 
 @keyframes floatBob {
   0%, 100% { transform: translateY(0); }
